@@ -1,7 +1,7 @@
 package com.slp.auth.controller;
 
-import com.slp.auth.records.UserRecord;
 import com.slp.auth.entity.Users;
+import com.slp.auth.records.UserRecord;
 import com.slp.auth.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.rest.webmvc.RepositoryRestController;

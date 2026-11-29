@@ -1,10 +1,10 @@
 package com.slp.auth.service;
 
+import com.slp.auth.entity.Users;
+import com.slp.auth.model.LoginModel;
 import com.slp.auth.records.AuthResponse;
 import com.slp.auth.records.LoginRecord;
 import com.slp.auth.records.UserRecord;
-import com.slp.auth.entity.Users;
-import com.slp.auth.model.LoginModel;
 import com.slp.auth.repository.UsersRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
