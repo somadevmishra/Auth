@@ -51,6 +51,7 @@ public class SecurityConfiguration {
 
     private static final String[] AUTH_EXCPETION_LIST = {
             "/",
+            "/*/users/**",
             "/login",
             "/swagger-ui.html",
             "/swagger-ui/**",

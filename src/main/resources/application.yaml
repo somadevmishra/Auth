@@ -8,12 +8,16 @@ spring:
     username: ${DB_USER}
     password: ${DB_PWD}
   jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
     hibernate:
       ddl-auto: update
     show-sql: true
-  security:
+  threads:
+    virtual:
+      enabled: true
 app:
   security:
     jwt:
       secret: ${JWT_SECRET}
       expiration: 90000
+

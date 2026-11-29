@@ -9,7 +9,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
@@ -20,7 +19,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -40,7 +38,7 @@ public class JWTService {
                 .orElseThrow(() -> new UsernameNotFoundException(" User name not found"+userName));
 
         List<Roles> roles = userRoleRepository.findRolesByUserId(user.getId());
-        List<String> roleNames = roles.stream().filter( role -> role.getActive().equals(Boolean.TRUE))
+        List<String> roleNames = roles.stream().filter( role -> Boolean.TRUE.equals(role.getActive()))
                 .map(Roles::getRoleName).toList();
         log.info("User: {} has following roles: {}", user.getUserName(), roleNames);
 
@@ -58,8 +56,10 @@ public class JWTService {
     public String generateToken(Authentication authentication){
         Instant now = Instant.now();
 
-        UserPrincipal userPrincipal = (UserPrincipal) authentication.getPrincipal();
-        assert userPrincipal != null;
+        if(!(authentication.getPrincipal() instanceof UserPrincipal userPrincipal)){
+            throw new IllegalStateException("Unexpected principal type");
+        }
+
         List<String> roles = getRoles(userPrincipal);
 
         JwtClaimsSet claims = JwtClaimsSet.builder()

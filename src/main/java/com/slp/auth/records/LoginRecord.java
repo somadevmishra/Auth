@@ -1,4 +1,9 @@
 package com.slp.auth.records;
 
-public record LoginRecord(String userName, String password) {
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginRecord(@NotBlank (message = "User name cannot be blank")
+                          String userName,
+                          @NotBlank (message = "Password cannot be blank")
+                          String password) {
 }

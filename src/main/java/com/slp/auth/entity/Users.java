@@ -1,5 +1,6 @@
 package com.slp.auth.entity;
 
+import com.slp.auth.enums.UserStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;

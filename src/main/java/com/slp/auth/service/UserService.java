@@ -6,6 +6,7 @@ import com.slp.auth.records.UserRecord;
 import com.slp.auth.entity.Users;
 import com.slp.auth.model.LoginModel;
 import com.slp.auth.repository.UsersRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,7 +28,7 @@ public class UserService {
     @Value("${app.security.jwt.expiration}")
     private long expiration;
 
-    public Users createUser(UserRecord userRecord){
+    public Users createUser(@Valid UserRecord userRecord){
         Users user = new Users();
         BeanUtils.copyProperties(userRecord, user);
         user.setPassword(new BCryptPasswordEncoder(12).encode(userRecord.password()));
