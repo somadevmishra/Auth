@@ -13,6 +13,6 @@ import java.util.List;
 public interface UserRoleRepository extends JpaRepository<UserRoles, Long> {
 
     @RestResource(path = "roles")
-    @Query("select u.roles from UserRoles u where u.users.id = :userId")
+    @Query("select u.role from UserRoles u where u.user.id = :userId")
     List<Roles> findRolesByUserId(Long userId);
 }

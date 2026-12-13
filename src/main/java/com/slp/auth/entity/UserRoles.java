@@ -22,7 +22,8 @@ public class UserRoles {
             referencedColumnName = "id",
             foreignKey = @ForeignKey(name = "fk_usr_role_users")
     )
-    private Users users;
+
+    private Users user;
 
     @ManyToOne
     @JoinColumn(
@@ -30,7 +31,7 @@ public class UserRoles {
             referencedColumnName = "id",
             foreignKey = @ForeignKey(name = "fk_usr_role_roles")
     )
-    private Roles roles;
+    private Roles role;
 
     @Column(name = "assigned_at")
     private LocalDateTime assignedAt;
