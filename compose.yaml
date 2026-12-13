@@ -2,10 +2,10 @@ services:
   auth_app:
     build: .
     environment:
-      JWT_SECRET: ZHGyYOeF1zjf8Y7ty1a3DKt0G2TZCQYYVPSgcFDzOQQ
+      JWT_SECRET: ${JWT_SECRET}
       DB_URL: jdbc:mysql://mysqldb:3306/auth_serv
       DB_USER: root
-      DB_PWD: rtpwd
+      DB_PWD: ${DB_PWD}
     ports:
       - 9090:9090
     networks:

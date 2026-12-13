@@ -1,4 +1,4 @@
-Docker commands
+# Docker commands
 Docker compose file: have to configurations for Docker
 Dockerfile: Has all the docker commands
 #commands to connect the external mysql docker image
